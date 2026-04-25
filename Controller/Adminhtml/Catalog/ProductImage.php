@@ -85,7 +85,6 @@ class ProductImage extends Action
         $this->logger->info(
             __("Ajax request started for placeholder image.")
         );
-        $resultJson = null;
         $request = $this->getRequest();
         $resultJson = $this->jsonFactory->create();
         $resultJson->setData(

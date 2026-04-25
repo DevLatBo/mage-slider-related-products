@@ -19,7 +19,8 @@
                    translate="label"
                    sortOrder="20"
                    showInDefault="1"
-                   showInWebsite="1">
+                   showInWebsite="1"
+                   showInStore="1">
                 <label>Configuration</label>
                 <field id="is_active"
                         translate="label comment"
@@ -40,7 +41,7 @@
                        showInDefault="1"
                        showInWebsite="1"
                        showInStore="1">
-                    <label>Enable Placehoder Image</label>
+                    <label>Placeholder Image</label>
                     <frontend_model>Devlat\RelatedProducts\Block\System\Config\Form\PlaceholderButton</frontend_model>
                     <depends>
                         <field id="is_active">1</field>
