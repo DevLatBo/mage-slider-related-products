@@ -5,6 +5,7 @@ namespace Devlat\RelatedProducts\Controller\Adminhtml\Catalog;
 use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
 use Magento\Config\Model\ResourceModel\Config;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Controller\Result\Json;
 use Magento\Framework\Controller\Result\JsonFactory;
@@ -13,7 +14,7 @@ use Magento\Store\Model\ScopeInterface;
 use Devlat\RelatedProducts\Model\Config as PlaceholderConfig;
 use Psr\Log\LoggerInterface as PsrLoggerInterface;
 
-class ProductImage extends Action
+class ProductImage extends Action implements HttpPostActionInterface
 {
     /**
      * @var JsonFactory
@@ -61,8 +62,8 @@ class ProductImage extends Action
         Context $context,
         PlaceholderConfig $placeholderConfig,
         PsrLoggerInterface $logger,
-        string $configPathCatalog = "",
-        string $pathValue = ""
+        string $configPathCatalog,
+        string $pathValue
     )
     {
         parent::__construct($context);
@@ -78,7 +79,6 @@ class ProductImage extends Action
     /**
      * Add/Remove the custom placeholder image.
      * @return Json
-     * @throws FileSystemException
      */
     public function execute(): Json
     {
@@ -87,38 +87,38 @@ class ProductImage extends Action
         );
         $request = $this->getRequest();
         $resultJson = $this->jsonFactory->create();
-        $resultJson->setData(
-            [
-                'message' => 'No data, it is not a Ajax Request'
-            ]
-        );
-        if ($request->isXmlHttpRequest()) {
-            $placeholderConfig = $this->scopeConfig->getValue($this->configPathCatalog, ScopeInterface::SCOPE_STORE);
+        if (!$request->isXmlHttpRequest()) {
+            return $resultJson->setData([
+                'message' => __('Not an Ajax Request')
+            ]);
+        }
+        try {
+            $placeholderConfig = $this->scopeConfig->getValue(
+                $this->configPathCatalog,
+                ScopeInterface::SCOPE_STORE
+            );
             if (empty($placeholderConfig)) {
                 $this->placeholderConfig->setPlaceholderImage();
-                $resultJson->setData(
-                    [
-                        'message' => __('Placeholder Image has been set successfully.')
-                    ]
-                );
-            }
-            if ($placeholderConfig === $this->pathValue) {
+                $message = __('Placeholder Image has been set successfully.');
+            } elseif ($placeholderConfig === $this->pathValue) {
                 $this->config->saveConfig(
                     $this->configPathCatalog,
-                    NULL,
+                    null,
                     'default',
                     0);
-                $resultJson->setData(
-                    [
-                        'message' => __('Placeholder image has been removed.')
-                    ]
-                );
+                $message = __('Placeholder image has been removed.');
+            } else {
+                $message = __('No action taken: a custom placeholder is already configured');
             }
+            $this->logger->info(
+                __("Ajax Request successful."));
+
+            return $resultJson->setData(['message' => $message]);
+        } catch (FileSystemException $e) {
+            $this->logger->error($e->getMessage());
+            return $resultJson->setHttpResponseCode(500)
+                ->setData(['message' => __('Could not update the placeholder image.')]);
         }
-        $this->logger->info(
-            __("Ajax Request successful.")
-        );
-        return $resultJson;
     }
 
     /**

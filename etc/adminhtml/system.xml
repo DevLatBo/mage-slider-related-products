@@ -34,9 +34,9 @@
                     <comment>When you enable this custom section, it'll appear in PDP section.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="image_available"
-                       translate="label"
-                       type="text"
+                <field id="placeholder_image_available"
+                       translate="label comment"
+                       type="button"
                        sortOrder="30"
                        showInDefault="1"
                        showInWebsite="1"
