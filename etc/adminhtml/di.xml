@@ -24,7 +24,6 @@
     <type name="Devlat\RelatedProducts\Block\System\Config\Form\PlaceholderButton">
         <arguments>
             <argument name="buttonPlaceholderTemplate" xsi:type="string">system/config/button/placeholder_button.phtml</argument>
-            <argument name="buttonLabel" xsi:type="string">Toggle</argument>
         </arguments>
     </type>
 </config>

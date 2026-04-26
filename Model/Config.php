@@ -14,6 +14,8 @@ use Psr\Log\LoggerInterface as PsrLoggerInterface;
 
 class Config
 {
+    /** @var string  */
+    const PLACEHOLDER_IMAGE_FILE = 'images/DevlatLogo.png';
     /**
      * @var ScopeConfigInterface
      */
@@ -124,6 +126,27 @@ class Config
             'default',
             0
         );
+    }
+
+    /**
+     * Returns the current place holder image state.
+     * @return string
+     */
+    public function getPlaceholderImageState(): string
+    {
+        $state = '';
+        $value = $this->scopeConfig->getValue(
+            $this->configPlaceholderPath,
+            ScopeInterface::SCOPE_STORE
+        );
+        if (empty($value)) {
+            $state = 'empty';
+        } elseif ($value === self::PLACEHOLDER_IMAGE_FILE) {
+            $state = 'devlat';
+        } else {
+            $state = 'custom';
+        };
+        return $state;
     }
 
     /**

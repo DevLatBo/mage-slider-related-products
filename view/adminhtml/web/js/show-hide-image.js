@@ -20,6 +20,9 @@ define(
                 type: 'POST',
                 success: function (response) {
                     $("#placeholder_alert").text(response.message);
+                    setTimeout(function() {
+                        window.location.reload()
+                    }, 3000);
                 },
                 error: function (xhr, status, error) {
                     console.log(xhr.responseText);

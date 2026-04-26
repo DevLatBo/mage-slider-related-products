@@ -2,6 +2,7 @@
 
 namespace Devlat\RelatedProducts\Block\System\Config\Form;
 
+use Devlat\RelatedProducts\Model\Config;
 use Magento\Backend\Block\Template\Context;
 use Magento\Config\Block\System\Config\Form\Field;
 use Magento\Framework\Data\Form\Element\AbstractElement;
@@ -18,15 +19,23 @@ class PlaceholderButton extends Field
      * @var string
      */
     private string $buttonLabel;
+    /**
+     * @var Config
+     */
+    private Config $config;
 
     /**
+     * Constructor.
      * @param Context $context
+     * @param Config $config
      * @param array $data
      * @param SecureHtmlRenderer|null $secureRenderer
      * @param string $buttonPlaceholderTemplate
+     * @param string $buttonLabel
      */
     public function __construct(
         Context $context,
+        Config $config,
         array $data = [],
         ?SecureHtmlRenderer $secureRenderer = null,
         string $buttonPlaceholderTemplate = "",
@@ -34,6 +43,7 @@ class PlaceholderButton extends Field
     )
     {
         parent::__construct($context, $data, $secureRenderer);
+        $this->config = $config;
         $this->buttonPlaceholderTemplate = $buttonPlaceholderTemplate;
         $this->buttonLabel = $buttonLabel;
     }
@@ -69,10 +79,16 @@ class PlaceholderButton extends Field
      */
     protected function _getElementHtml(AbstractElement $element): string
     {
+        $state = $this->config->getPlaceholderImageState();
+        $label = match($state) {
+            'devlat' => __('Remove Devlat Placeholder'),
+            'custom' => __('Another Placeholder is currently enabled'),
+            default => __('Enable Devlat Placeholder')
+        };
         $this->addData(
             [
                 'id'            =>  'toggle_placeholder',
-                'button_label'  =>  __($this->buttonLabel),
+                'button_label'  =>  $label
             ]
         );
         return $this->_toHtml();
