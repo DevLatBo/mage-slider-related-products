@@ -22,7 +22,7 @@ define(
                     $("#placeholder_alert").text(response.message);
                     setTimeout(function() {
                         window.location.reload()
-                    }, 3000);
+                    }, 1000);
                 },
                 error: function (xhr, status, error) {
                     console.log(xhr.responseText);

@@ -129,7 +129,7 @@ class Config
     }
 
     /**
-     * Returns the current place holder image state.
+     * Returns the current placeholder image state.
      * @return string
      */
     public function getPlaceholderImageState(): string

@@ -6,6 +6,7 @@ use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
 use Magento\Config\Model\ResourceModel\Config;
 use Magento\Framework\App\Action\HttpPostActionInterface;
+use Magento\Framework\App\Cache\TypeListInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Controller\Result\Json;
 use Magento\Framework\Controller\Result\JsonFactory;
@@ -20,6 +21,10 @@ class ProductImage extends Action implements HttpPostActionInterface
      * @var JsonFactory
      */
     private JsonFactory $jsonFactory;
+    /**
+     * @var TypeListInterface
+     */
+    private TypeListInterface $cacheTypeList;
     /**
      * @var ScopeConfigInterface
      */
@@ -46,7 +51,9 @@ class ProductImage extends Action implements HttpPostActionInterface
     private string $pathValue;
 
     /**
+     * Constructor.
      * @param JsonFactory $jsonFactory
+     * @param TypeListInterface $cacheTypeList
      * @param ScopeConfigInterface $scopeConfig
      * @param Config $config
      * @param Context $context
@@ -57,6 +64,7 @@ class ProductImage extends Action implements HttpPostActionInterface
      */
     public function __construct(
         JsonFactory $jsonFactory,
+        TypeListInterface $cacheTypeList,
         ScopeConfigInterface $scopeConfig,
         Config $config,
         Context $context,
@@ -68,6 +76,7 @@ class ProductImage extends Action implements HttpPostActionInterface
     {
         parent::__construct($context);
         $this->jsonFactory = $jsonFactory;
+        $this->cacheTypeList = $cacheTypeList;
         $this->scopeConfig = $scopeConfig;
         $this->config = $config;
         $this->placeholderConfig = $placeholderConfig;
@@ -110,6 +119,11 @@ class ProductImage extends Action implements HttpPostActionInterface
             } else {
                 $message = __('No action taken: a custom placeholder is already configured');
             }
+            $this->cacheTypeList->cleanType('config');
+            $this->cacheTypeList->cleanType('block_html');
+            $this->cacheTypeList->cleanType('full_page');
+
+
             $this->logger->info(
                 __("Ajax Request successful."));
 
