@@ -31,21 +31,18 @@ class PlaceholderButton extends Field
      * @param array $data
      * @param SecureHtmlRenderer|null $secureRenderer
      * @param string $buttonPlaceholderTemplate
-     * @param string $buttonLabel
      */
     public function __construct(
         Context $context,
         Config $config,
         array $data = [],
         ?SecureHtmlRenderer $secureRenderer = null,
-        string $buttonPlaceholderTemplate = "",
-        string $buttonLabel = ""
+        string $buttonPlaceholderTemplate = ""
     )
     {
         parent::__construct($context, $data, $secureRenderer);
         $this->config = $config;
         $this->buttonPlaceholderTemplate = $buttonPlaceholderTemplate;
-        $this->buttonLabel = $buttonLabel;
     }
 
     /**
@@ -87,7 +84,7 @@ class PlaceholderButton extends Field
         };
         $this->addData(
             [
-                'id'            =>  'toggle_placeholder',
+                'id'            =>  'placeholder_toggle',
                 'button_label'  =>  $label
             ]
         );

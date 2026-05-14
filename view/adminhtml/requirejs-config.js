@@ -1,7 +1,7 @@
 var config = {
     'map': {
         '*': {
-            'showHideImage': 'Devlat_RelatedProducts/js/show-hide-image',
+            'togglePlaceholderImage': 'Devlat_RelatedProducts/js/toggle-placeholder-image',
         }
     }
 };
