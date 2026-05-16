@@ -91,6 +91,7 @@ class PlaceholderImage extends Action implements HttpPostActionInterface
      */
     public function execute(): Json
     {
+        $reload = true;
         $this->logger->info(
             __("Ajax request started for placeholder image.")
         );
@@ -118,6 +119,7 @@ class PlaceholderImage extends Action implements HttpPostActionInterface
                 $message = __('Placeholder image has been removed.');
             } else {
                 $message = __('No action taken: a custom placeholder is already configured');
+                $reload = false;
             }
             $this->cacheTypeList->cleanType('config');
             $this->cacheTypeList->cleanType('block_html');
@@ -127,11 +129,20 @@ class PlaceholderImage extends Action implements HttpPostActionInterface
             $this->logger->info(
                 __("Ajax Request successful."));
 
-            return $resultJson->setData(['message' => $message]);
+            return $resultJson->setData(
+                [
+                    'message'   =>  $message,
+                    'reload'    =>  $reload,
+                ]
+            );
         } catch (FileSystemException $e) {
             $this->logger->error($e->getMessage());
             return $resultJson->setHttpResponseCode(500)
-                ->setData(['message' => __('Could not update the placeholder image.')]);
+                ->setData(
+                    [
+                        'message'   =>  __('Could not update the placeholder image.'),
+                    ]
+                );
         }
     }
 

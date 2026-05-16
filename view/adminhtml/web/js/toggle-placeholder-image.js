@@ -20,10 +20,12 @@ define(
                 type: 'POST',
                 success: function (response) {
                     $("#placeholder_alert").text(response.message);
-                    $("#row_related_products_placeholder_placeholder_image_upload").toggle();
-                    setTimeout(function() {
-                        window.location.reload()
-                    }, 1000);
+                    if (response.reload) {
+                        $("#row_related_products_placeholder_placeholder_image_upload").toggle();
+                        setTimeout(function() {
+                            window.location.reload()
+                        }, 1000);
+                    }
                 },
                 error: function (xhr, status, error) {
                     console.log(xhr.responseText);
