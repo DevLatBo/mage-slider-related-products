@@ -15,7 +15,7 @@ use Magento\Store\Model\ScopeInterface;
 use Devlat\RelatedProducts\Model\Config as PlaceholderConfig;
 use Psr\Log\LoggerInterface as PsrLoggerInterface;
 
-class ProductImage extends Action implements HttpPostActionInterface
+class PlaceholderImage extends Action implements HttpPostActionInterface
 {
     /**
      * @var JsonFactory

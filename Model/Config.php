@@ -62,7 +62,7 @@ class Config
      * @param ScopeConfigInterface $scopeConfig
      * @param PsrLoggerInterface $logger
      * @param string $configPlaceholderPath
-     * @param string $configEnableRelated
+     * @param string $configRelatedEnable
      */
     public function __construct(
         ConfigResource $configResource,

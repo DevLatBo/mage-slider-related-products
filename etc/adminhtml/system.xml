@@ -15,7 +15,7 @@
             <label>Related Products</label>
             <tab>devlat</tab>
             <resource>Devlat_RelatedProducts::related</resource>
-            <group id="configuration"
+            <group id="placeholder"
                    translate="label"
                    sortOrder="20"
                    showInDefault="1"
@@ -59,7 +59,7 @@
                     <backend_model>Magento\Config\Model\Config\Backend\Image</backend_model>
                     <upload_dir config="system/filesystem/media" scope_info="1">related_products/placeholder</upload_dir>
                     <base_url type="media" scope_info="1">related_products/placeholder</base_url>
-                    <comment>Allowed file types: jpg, jpeg, gif, png.</comment>
+                    <comment>Allowed file types for placeholder image: jpg, jpeg, gif, png.</comment>
                     <depends>
                         <field id="is_active">1</field>
                     </depends>

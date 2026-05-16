@@ -15,7 +15,7 @@
             <block class="Magento\Framework\View\Element\Template"
                    template="Devlat_RelatedProducts::product/list/carousel.phtml"
                     after="catalog.product.related"
-                    ifconfig="related_products/configuration/is_active" />
+                    ifconfig="related_products/placeholder/is_active" />
         </referenceContainer>
     </body>
 </page>

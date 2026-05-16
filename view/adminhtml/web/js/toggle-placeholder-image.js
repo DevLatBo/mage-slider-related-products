@@ -20,7 +20,7 @@ define(
                 type: 'POST',
                 success: function (response) {
                     $("#placeholder_alert").text(response.message);
-                    $("#row_related_products_configuration_placeholder_image_upload").toggle();
+                    $("#row_related_products_placeholder_placeholder_image_upload").toggle();
                     setTimeout(function() {
                         window.location.reload()
                     }, 1000);
