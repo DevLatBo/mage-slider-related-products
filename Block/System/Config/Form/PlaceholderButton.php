@@ -76,7 +76,7 @@ class PlaceholderButton extends Field
      */
     protected function _getElementHtml(AbstractElement $element): string
     {
-        $state = $this->config->getPlaceholderImageState();
+        $state = $this->getPlaceholderImageState();
         $label = match($state) {
             'devlat' => __('Remove Devlat Placeholder'),
             'custom' => __('Another Placeholder is currently enabled'),
@@ -89,5 +89,14 @@ class PlaceholderButton extends Field
             ]
         );
         return $this->_toHtml();
+    }
+
+    /**
+     * Gets the placeholder image state.
+     * @return string
+     */
+    public function getPlaceholderImageState(): string
+    {
+        return $this->config->getPlaceholderImageState();
     }
 }

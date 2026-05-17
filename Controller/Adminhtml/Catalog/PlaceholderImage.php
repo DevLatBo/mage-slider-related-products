@@ -121,9 +121,11 @@ class PlaceholderImage extends Action implements HttpPostActionInterface
                 $message = __('No action taken: a custom placeholder is already configured');
                 $reload = false;
             }
-            $this->cacheTypeList->cleanType('config');
-            $this->cacheTypeList->cleanType('block_html');
-            $this->cacheTypeList->cleanType('full_page');
+            if ($reload) {
+                $this->cacheTypeList->cleanType('config');
+                $this->cacheTypeList->cleanType('block_html');
+                $this->cacheTypeList->cleanType('full_page');
+            }
 
 
             $this->logger->info(

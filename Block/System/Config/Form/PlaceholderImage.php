@@ -46,4 +46,19 @@ class PlaceholderImage extends Field
         }
         return parent::render($element);
     }
+
+    /**
+     * Modifies the input image type properties.
+     * @param AbstractElement $element
+     * @return string
+     */
+    protected function _getElementHtml(AbstractElement $element): string
+    {
+        $html = parent::_getElementHtml($element);
+        return str_replace(
+            'height="22" width="22"',
+            'style="border-radius:20px;" width="100"',
+            $html
+        );
+    }
 }

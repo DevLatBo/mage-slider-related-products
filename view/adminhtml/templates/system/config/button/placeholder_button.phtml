@@ -1,5 +1,8 @@
 <div class="btn-placeholder-container">
-    <button class="btn-placeholder-toggle" id="<?= $block->getId() ?>">
+    <button
+        class="btn-placeholder-toggle"
+        id="<?= $block->getId() ?>"
+        <?= $block->getPlaceholderImageState() === 'custom' ? 'disabled' : '' ?>>
         <span><?= $block->escapeHtml($block->getButtonLabel()); ?></span>
     </button>
 </div>
