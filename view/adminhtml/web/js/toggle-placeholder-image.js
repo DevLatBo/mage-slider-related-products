@@ -22,6 +22,7 @@ define(
                     $("#placeholder_alert").text(response.message);
                     if (response.reload) {
                         $("#row_related_products_placeholder_placeholder_image_upload").toggle();
+                        $("#placeholder_toggle").prop('disabled', true);
                         setTimeout(function() {
                             window.location.reload()
                         }, 1000);

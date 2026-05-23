@@ -109,14 +109,14 @@ class PlaceholderImage extends Action implements HttpPostActionInterface
             );
             if (empty($placeholderConfig)) {
                 $this->placeholderConfig->setPlaceholderImage();
-                $message = __('Placeholder Image has been set successfully.');
+                $message = __('DevLat Placeholder Image has been set successfully.');
             } elseif ($placeholderConfig === $this->pathValue) {
                 $this->config->saveConfig(
                     $this->configPathCatalog,
                     null,
                     'default',
                     0);
-                $message = __('Placeholder image has been removed.');
+                $message = __('DevLat Placeholder image has been removed.');
             } else {
                 $message = __('No action taken: a custom placeholder is already configured');
                 $reload = false;

@@ -58,7 +58,7 @@
                     <frontend_model>Devlat\RelatedProducts\Block\System\Config\Form\PlaceholderImage</frontend_model>
                     <backend_model>Magento\Config\Model\Config\Backend\Image</backend_model>
                     <upload_dir config="system/filesystem/media" scope_info="1">related_products/placeholder</upload_dir>
-                    <base_url type="media" scope_info="1">related_products/placeholder</base_url>
+                    <base_url type="media">related_products/placeholder</base_url>
                     <comment>Allowed file types for placeholder image: jpg, jpeg, gif, png.</comment>
                     <depends>
                         <field id="is_active">1</field>
