@@ -3,7 +3,7 @@
         xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
     <type name="Devlat\RelatedProducts\Model\Config">
         <arguments>
-            <argument name="configRelatedEnable" xsi:type="string">related_products/placeholder/is_active</argument>
+            <argument name="configRelatedEnable" xsi:type="string">related_products/general/is_active</argument>
         </arguments>
     </type>
 </config>

@@ -3,12 +3,12 @@
         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
     <default>
         <related_products>
+            <general>
+                <is_active>0</is_active>
+            </general>
             <carousel>
                 <items_to_show>5</items_to_show>
             </carousel>
-            <placeholder>
-                <is_active>0</is_active>
-            </placeholder>
         </related_products>
     </default>
 </config>

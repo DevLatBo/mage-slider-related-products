@@ -15,13 +15,36 @@
             <label>Related Products</label>
             <tab>devlat</tab>
             <resource>Devlat_RelatedProducts::related</resource>
-            <group id="carousel"
+            <group id="general"
                 translate="label"
                 sortOrder="10"
                 showInDefault="1"
                 showInWebsite="1"
                 showInStore="1">
+                <label>General</label>
+                <field id="is_active"
+                    translate="label comment"
+                    type="select"
+                    sortOrder="10"
+                    showInDefault="1"
+                    showInWebsite="1"
+                    showInStore="1"
+                    canRestore="1">
+                    <label>Enable</label>
+                    <comment>When you enable this custom section, the customization will be applied in PDP section.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="carousel"
+                translate="label"
+                sortOrder="20"
+                showInDefault="1"
+                showInWebsite="1"
+                showInStore="1">
                 <label>Carousel</label>
+                <depends>
+                    <field id="related_products/general/is_active">1</field>
+                </depends>
                 <field id="items_to_show"
                        translate="label comment"
                        type="text"
@@ -37,23 +60,14 @@
             </group>
             <group id="placeholder"
                    translate="label"
-                   sortOrder="20"
+                   sortOrder="30"
                    showInDefault="1"
                    showInWebsite="1"
                    showInStore="1">
-                <label>Configuration</label>
-                <field id="is_active"
-                        translate="label comment"
-                        type="select"
-                        sortOrder="25"
-                        showInDefault="1"
-                        showInWebsite="1"
-                        showInStore="1"
-                        canRestore="1">
-                    <label>Enable</label>
-                    <comment>When you enable this custom section, it'll appear in PDP section.</comment>
-                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                </field>
+                <label>Placeholder</label>
+                <depends>
+                    <field id="related_products/general/is_active">1</field>
+                </depends>
                 <field id="placeholder_image_available"
                        translate="label comment"
                        type="button"
@@ -63,9 +77,6 @@
                        showInStore="1">
                     <label>Placeholder Image</label>
                     <frontend_model>Devlat\RelatedProducts\Block\System\Config\Form\PlaceholderButton</frontend_model>
-                    <depends>
-                        <field id="is_active">1</field>
-                    </depends>
                 </field>
                 <field id="placeholder_image_upload"
                        translate="label comment"
@@ -80,9 +91,6 @@
                     <upload_dir config="system/filesystem/media">related_products/placeholder</upload_dir>
                     <base_url type="media">related_products/placeholder</base_url>
                     <comment>Allowed file types for placeholder image: jpg, jpeg, gif, png.</comment>
-                    <depends>
-                        <field id="is_active">1</field>
-                    </depends>
                 </field>
             </group>
         </section>

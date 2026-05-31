@@ -19,7 +19,7 @@
         <arguments>
             <argument name="logger" xsi:type="object">PlaceholderCustomLog</argument>
             <argument name="configPlaceholderPath" xsi:type="string">related_products/placeholder/placeholder_image_upload</argument>
-            <argument name="configRelatedEnable" xsi:type="string">related_products/placeholder/is_active</argument>
+            <argument name="configRelatedEnable" xsi:type="string">related_products/general/is_active</argument>
         </arguments>
     </type>
     <type name="Devlat\RelatedProducts\Block\System\Config\Form\PlaceholderButton">
