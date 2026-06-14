@@ -8,7 +8,7 @@ use Magento\Config\Model\Config\Backend\File;
 class PlaceholderImage extends Image
 {
     /** @var string */
-    protected $_uploadDir = 'related_products/placeholder';
+    protected string $_uploadDir = 'related_products/placeholder';
 
     /**
      * Allowed extensions.

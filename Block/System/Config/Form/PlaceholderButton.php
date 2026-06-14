@@ -16,10 +16,6 @@ class PlaceholderButton extends Field
     private string $buttonPlaceholderTemplate;
 
     /**
-     * @var string
-     */
-    private string $buttonLabel;
-    /**
      * @var Config
      */
     private Config $config;
