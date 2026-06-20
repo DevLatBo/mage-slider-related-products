@@ -15,7 +15,7 @@ use Psr\Log\LoggerInterface as PsrLoggerInterface;
 class Config
 {
     /** @var string  */
-    const PLACEHOLDER_IMAGE_FILE = 'images/DevlatLogo.png';
+    const PLACEHOLDER_IMAGE_FILE = 'DevlatLogo.png';
     /**
      * @var ScopeConfigInterface
      */
@@ -96,10 +96,10 @@ class Config
         $this->logger->info(
             __("Starting placeholder image setting...")
         );
-        $placeholderDir = $this->directoryList->getPath('media').'/catalog/product/placeholder/images';
+        $placeholderDir = $this->directoryList->getPath('media').'/related_products/placeholder';
         if (!file_exists($placeholderDir)) {
             $this->logger->info(
-                __("The directory images with the logo was created on catalog/product/placeholder in pub/media")
+                __("The directory images with the logo was created on related_products/placeholder directory in pub/media")
             );
             $this->file->mkdir($placeholderDir);
         }
@@ -111,7 +111,7 @@ class Config
         $moduleImage = $moduleDir."/adminhtml/web/images/DevlatLogo.png";
         $placeholderImageMedia = $this->filesystem
             ->getDirectoryWrite('media')
-            ->getAbsolutePath('catalog/product/placeholder/images/DevlatLogo.png');
+            ->getAbsolutePath('related_products/placeholder/' . self::PLACEHOLDER_IMAGE_FILE);
 
         if (!file_exists($placeholderImageMedia)) {
             $this->file->cp($moduleImage, $placeholderImageMedia);
@@ -122,7 +122,7 @@ class Config
         }
         $this->configResource->saveConfig(
             $this->configPlaceholderPath,
-            "images/DevlatLogo.png",
+            self::PLACEHOLDER_IMAGE_FILE,
             'default',
             0
         );

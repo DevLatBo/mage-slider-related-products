@@ -1,25 +1,11 @@
 <?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
-    <virtualType name="PlaceholderCustomLog" type="Magento\Framework\Logger\Monolog">
-        <arguments>
-            <argument name="handlers" xsi:type="array">
-                <item name="info" xsi:type="object">Devlat\RelatedProducts\Logger\Handler\LogHandler</item>
-            </argument>
-        </arguments>
-    </virtualType>
     <type name="Devlat\RelatedProducts\Controller\Adminhtml\Catalog\PlaceholderImage">
         <arguments>
             <argument name="logger" xsi:type="object">PlaceholderCustomLog</argument>
             <argument name="configPathCatalog" xsi:type="string">related_products/placeholder/placeholder_image_upload</argument>
-            <argument name="pathValue" xsi:type="string">images/DevlatLogo.png</argument>
-        </arguments>
-    </type>
-    <type name="Devlat\RelatedProducts\Model\Config">
-        <arguments>
-            <argument name="logger" xsi:type="object">PlaceholderCustomLog</argument>
-            <argument name="configPlaceholderPath" xsi:type="string">related_products/placeholder/placeholder_image_upload</argument>
-            <argument name="configRelatedEnable" xsi:type="string">related_products/general/is_active</argument>
+            <argument name="pathValue" xsi:type="string">DevlatLogo.png</argument>
         </arguments>
     </type>
     <type name="Devlat\RelatedProducts\Block\System\Config\Form\PlaceholderButton">
