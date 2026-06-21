@@ -150,6 +150,29 @@ class Config
     }
 
     /**
+     * Removes the devlat placeholder image.
+     * @return void
+     * @throws FileSystemException
+     */
+    public function removeModulePlaceholderImage(): void
+    {
+        $mediaWrite = $this->filesystem->getDirectoryWrite('media');
+        $relativePath = 'related_products/placeholder/' . self::PLACEHOLDER_IMAGE_FILE;
+
+        if ($mediaWrite->isExist($relativePath)) {
+            $mediaWrite->delete($relativePath);
+            $this->logger->info(__('Devlat placeholder delted on related_products/placeholder directory in pub/media'));
+        }
+
+        $this->configResource->saveConfig(
+            $this->configPlaceholderPath,
+            null,
+            'default',
+            0
+        );
+    }
+
+    /**
      * Validates if it is enabled the custom related product.
      * @param string $scopeType
      * @param string|null $stringCode
