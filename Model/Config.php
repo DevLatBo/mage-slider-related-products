@@ -16,6 +16,15 @@ class Config
 {
     /** @var string  */
     const PLACEHOLDER_IMAGE_FILE = 'DevlatLogo.png';
+    /** @var string  */
+    const PLACEHOLDER_DIR = 'related_products/placeholder';
+    /** @var string  */
+    const EMPTY = 'empty';
+    /** @var string  */
+    const DEVLAT = 'devlat';
+    /** @var string  */
+    const CUSTOM = 'custom';
+
     /**
      * @var ScopeConfigInterface
      */
@@ -96,7 +105,7 @@ class Config
         $this->logger->info(
             __("Starting placeholder image setting...")
         );
-        $placeholderDir = $this->directoryList->getPath('media').'/related_products/placeholder';
+        $placeholderDir = $this->directoryList->getPath('media') . '/' . self::PLACEHOLDER_DIR;
         if (!file_exists($placeholderDir)) {
             $this->logger->info(
                 __("The directory images with the logo was created on related_products/placeholder directory in pub/media")
@@ -108,10 +117,10 @@ class Config
             'Devlat_RelatedProducts'
         );
 
-        $moduleImage = $moduleDir."/adminhtml/web/images/DevlatLogo.png";
+        $moduleImage = $moduleDir."/adminhtml/web/images/" . self::PLACEHOLDER_IMAGE_FILE;
         $placeholderImageMedia = $this->filesystem
             ->getDirectoryWrite('media')
-            ->getAbsolutePath('related_products/placeholder/' . self::PLACEHOLDER_IMAGE_FILE);
+            ->getAbsolutePath(self::PLACEHOLDER_DIR . '/' . self::PLACEHOLDER_IMAGE_FILE);
 
         if (!file_exists($placeholderImageMedia)) {
             $this->file->cp($moduleImage, $placeholderImageMedia);
@@ -139,13 +148,13 @@ class Config
             $this->configPlaceholderPath,
             ScopeInterface::SCOPE_STORE
         );
-        if (empty($value)) {
-            $state = 'empty';
+        if (!is_string($value) || $value === '') {
+            $state = self::EMPTY;
         } elseif ($value === self::PLACEHOLDER_IMAGE_FILE) {
-            $state = 'devlat';
+            $state = self::DEVLAT;
         } else {
-            $state = 'custom';
-        };
+            $state = self::CUSTOM;
+        }
         return $state;
     }
 
@@ -157,7 +166,7 @@ class Config
     public function removeModulePlaceholderImage(): void
     {
         $mediaWrite = $this->filesystem->getDirectoryWrite('media');
-        $relativePath = 'related_products/placeholder/' . self::PLACEHOLDER_IMAGE_FILE;
+        $relativePath = self::PLACEHOLDER_DIR . '/' . self::PLACEHOLDER_IMAGE_FILE;
 
         if ($mediaWrite->isExist($relativePath)) {
             $mediaWrite->delete($relativePath);
