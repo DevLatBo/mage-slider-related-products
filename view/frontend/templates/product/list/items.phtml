@@ -212,7 +212,28 @@ $_item = null;
                                 <?= /* @noEscape */ '<!-- ' . $image . '-->' ?>
                                 <a href="<?= $block->escapeUrl($block->getProductUrl($_item)) ?>"
                                    class="product photo product-item-photo">
-                                    <?= $block->getImage($_item, $image)->toHtml() ?>
+                                    <?php
+                                    $imageBlock = $block->getImage($_item, $image);
+                                    $customPlaceholder = ($type == 'related' && !$viewModelRelated->hasImage($_item))
+                                        ? $viewModelRelated->getPlaceholderImageUrl()
+                                        : null;
+                                    ?>
+                                    <?php if ($customPlaceholder):?>
+                                        <span class="product-image-container product-image-container-<?= $block->escapeHtmlAttr($image) ?>"
+                                              style="width:<?= /* @noEscape */ (int) $imageBlock->getWidth() ?>px;">
+                                            <span class="product-image-wrapper"
+                                                  style="padding-bottom: <?= /* @noEscape */ ($imageBlock->getHeight() / $imageBlock->getWidth()) * 100 ?>%;">
+                                                <img class="product-image-photo"
+                                                     src="<?= $block->escapeUrl($customPlaceholder) ?>"
+                                                     width="<?= /* @noEscape */ (int) $imageBlock->getWidth() ?>"
+                                                     height="<?= /* @noEscape */ (int) $imageBlock->getHeight() ?>"
+                                                     alt="<?= $block->escapeHtmlAttr($_item->getName()) ?>"
+                                                     loading="lazy" />
+                                            </span>
+                                        </span>
+                                    <?php else:?>
+                                        <?= /* @noEscape */ $imageBlock->toHtml() ?>
+                                    <?php endif; ?>
                                 </a>
                                 <div class="product details product-item-details">
                                     <strong class="product name product-item-name"><a

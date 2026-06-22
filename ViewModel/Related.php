@@ -2,24 +2,36 @@
 
 namespace Devlat\RelatedProducts\ViewModel;
 
+use Magento\Catalog\Api\Data\ProductInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Devlat\RelatedProducts\Model\Config;
+use Psr\Log\LoggerInterface;
 
 class Related implements ArgumentInterface
 {
+    /** @var string Value of the image attribute when no image is selected */
+    private const NO_SELECTION = 'no_selection';
+
     /**
      * @var Config
      */
     private Config $config;
+    /**
+     * @var LoggerInterface
+     */
+    private LoggerInterface $logger;
 
     /**
      * @param Config $config
+     * @param LoggerInterface $logger
      */
     public function __construct(
-        Config $config
+        Config $config,
+        LoggerInterface $logger
     )
     {
         $this->config = $config;
+        $this->logger = $logger;
     }
 
     /**
@@ -29,6 +41,40 @@ class Related implements ArgumentInterface
     public function getClassRelated(): ?string
     {
         return $this->config->isEnabled() ? 'product-item-info-related' : null;
+    }
+
+    /**
+     * Whether the product has its own base image selected.
+     * @param ProductInterface $product
+     * @return bool
+     */
+    public function hasImage(ProductInterface $product): bool
+    {
+        $image = $product->getImage();
+
+        return !empty($image) && $image !== self::NO_SELECTION;
+    }
+
+    /**
+     * Returns the custom placeholder URL to use when a related product has no image.
+     * Returns null when the module is disabled, no placeholder is configured, or on error,
+     * so the template falls back to Magento's default image rendering.
+     * @return string|null
+     */
+    public function getPlaceholderImageUrl(): ?string
+    {
+        if (!$this->config->isEnabled()) {
+            return null;
+        }
+        try {
+            return $this->config->getCustomPlaceholderImageUrl();
+        } catch (\Exception $e) {
+            $this->logger->error(
+                'Devlat RelatedProducts: unable to resolve placeholder image URL. ' . $e->getMessage()
+            );
+
+            return null;
+        }
     }
 
 }

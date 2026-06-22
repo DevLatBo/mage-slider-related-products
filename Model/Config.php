@@ -9,7 +9,9 @@ use Magento\Framework\Filesystem;
 use Magento\Framework\Filesystem\Io\File;
 use Magento\Framework\Module\Dir;
 use Magento\Framework\Module\Dir\Reader;
+use Magento\Framework\UrlInterface;
 use Magento\Store\Model\ScopeInterface;
+use Magento\Store\Model\StoreManagerInterface;
 use Psr\Log\LoggerInterface as PsrLoggerInterface;
 
 class Config
@@ -54,6 +56,10 @@ class Config
      */
     private PsrLoggerInterface $logger;
     /**
+     * @var StoreManagerInterface
+     */
+    private StoreManagerInterface $storeManager;
+    /**
      * @var string
      */
     private string $configPlaceholderPath;
@@ -70,6 +76,7 @@ class Config
      * @param Filesystem\DirectoryList $directoryList
      * @param ScopeConfigInterface $scopeConfig
      * @param PsrLoggerInterface $logger
+     * @param StoreManagerInterface $storeManager
      * @param string $configPlaceholderPath
      * @param string $configRelatedEnable
      */
@@ -81,6 +88,7 @@ class Config
         Filesystem\DirectoryList $directoryList,
         ScopeConfigInterface $scopeConfig,
         PsrLoggerInterface $logger,
+        StoreManagerInterface $storeManager,
         string $configPlaceholderPath = "",
         string $configRelatedEnable = ""
     )
@@ -92,6 +100,7 @@ class Config
         $this->directoryList = $directoryList;
         $this->scopeConfig = $scopeConfig;
         $this->logger = $logger;
+        $this->storeManager = $storeManager;
         $this->configPlaceholderPath = $configPlaceholderPath;
         $this->configRelatedEnable = $configRelatedEnable;
     }
@@ -170,7 +179,7 @@ class Config
 
         if ($mediaWrite->isExist($relativePath)) {
             $mediaWrite->delete($relativePath);
-            $this->logger->info(__('Devlat placeholder delted on related_products/placeholder directory in pub/media'));
+            $this->logger->info(__('Devlat placeholder deleted on related_products/placeholder directory in pub/media'));
         }
 
         $this->configResource->saveConfig(
@@ -190,5 +199,24 @@ class Config
     public function isEnabled(string $scopeType = ScopeInterface::SCOPE_STORE, ?string $stringCode = null): bool
     {
         return $this->scopeConfig->isSetFlag($this->configRelatedEnable, $scopeType, $stringCode);
+    }
+
+    /**
+     * Returns the full media URL of the configured placeholder image, or null if none is set.
+     * @return string|null
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     */
+    public function getCustomPlaceholderImageUrl(): ?string
+    {
+        $filename = $this->scopeConfig->getValue(
+            $this->configPlaceholderPath,
+            ScopeInterface::SCOPE_STORE
+        );
+        if (!is_string($filename) || $filename === '') {
+            return null;
+        }
+
+        $mediaUrl = $this->storeManager->getStore()->getBaseUrl(UrlInterface::URL_TYPE_MEDIA);
+        return $mediaUrl . self::PLACEHOLDER_DIR . '/' . $filename;
     }
 }
