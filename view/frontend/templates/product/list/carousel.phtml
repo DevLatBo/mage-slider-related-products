@@ -1,47 +1,123 @@
 <script>
-    require(
-        [
-            'jquery',
-            'slick-slider'
-        ],
-        function(
-            $
-        ) {
-            'use strict';
+    require([
+        'jquery'
+    ], function ($) {
+        'use strict';
 
-            $('.product-items').slick({
-                infinite: true,
-                arrows: false,
-                dots: true,
-                speed: 300,
-                slidesToShow: 5,
-                slidesToScroll: 5,
-                autoplay: true,
-                autoplaySpeed: 1500,
-                responsive: [
-                    {
-                        breakpoint: 1024,
-                        settings: {
-                            slidesToShow: 2,
-                            slidesToScroll: 1,
-                        }
-                    },
-                    {
-                        breakpoint: 600,
-                        settings: {
-                            slidesToShow: 2,
-                            slidesToScroll: 2,
-                        }
-                    },
-                    {
-                        breakpoint: 400,
-                        settings: {
-                            slidesToShow: 1,
-                            slidesToScroll: 1,
-                        }
-                    }
-                ]
+        // ---- CAROUSEL CONFIG ----
+        var CONFIG = {
+            speed: 0.5,
+            pauseOnHover: false,
+            stepCount: 1,
+            nudgeDuration: 350
+        };
+
+        function initCarousel() {
+            var carousel = document.querySelector('.products-grid.products-related');
+            if (!carousel) {
+                return;
+            }
+
+            var track = carousel.querySelector('.product-items');
+            if (!track || !track.children.length) {
+                return;
+            }
+
+            // ---- Step 1. Clones the cars that are in the HTML. ----
+            // Duplicates the li items and put them to the final
+            // in order to simulate the infinite loop.
+            var originals = Array.prototype.slice.call(track.children);
+            originals.forEach(function (card) {
+                var clone = card.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                track.appendChild(clone);
             });
+
+            // ---- Step 2. Auto-scroll logic ----
+            var position = 0;
+            var halfWidth = 0;
+            var rafId = null;
+
+            function measure() {
+                halfWidth = track.scrollWidth / 2;
+            }
+
+            measure();
+            window.addEventListener('resize', measure);
+
+            function applyPosition() {
+                // When we pass the first half, reset seamlessly (infinite loop)
+                if (position >= halfWidth) { position -= halfWidth; }
+                if (position < 0) { position += halfWidth; }
+                track.style.transform = 'translateX(' + (-position) + 'px)';
+            }
+
+            function tick() {
+                position += CONFIG.speed;
+                applyPosition();
+                rafId = requestAnimationFrame(tick);
+            }
+            rafId = requestAnimationFrame(tick);
+
+            // ---- Step 3. Pause only on mouse over (as long as CONFIG.pauseOnHover = true) ----
+            if (CONFIG.pauseOnHover) {
+                carousel.addEventListener('mouseenter', function () {
+                    if (rafId) {
+                        cancelAnimationFrame(rafId);
+                        rafId = null;
+                    }
+                });
+                carousel.addEventListener('mouseleave', function () {
+                    if (!rafId) {
+                        rafId = requestAnimationFrame(tick);
+                    }
+                });
+            }
+
+            // ---- Step 4. Arrows ----
+            function stepSize() {
+                var first = track.querySelector('.product-item');
+                var gap = parseInt(getComputedStyle(track).gap, 10) || 0;
+                return first.offsetWidth + gap;
+            }
+
+            function nudge(direction) {
+                var start = position;
+                var distance = direction * stepSize() * CONFIG.stepCount;
+                var duration = CONFIG.nudgeDuration;
+                var startTime = null;
+
+                function animate(now) {
+                    if (startTime === null) { startTime = now; }
+                    var elapsed = now - startTime;
+                    var t = Math.min(elapsed / duration, 1);
+                    var eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
+                    // Auto-scroll keeps running with its own raf;
+                    // here we just add an extra interpolated offset
+                    position = start + distance * eased;
+                    applyPosition();
+                    if (t < 1) { requestAnimationFrame(animate); }
+                }
+                requestAnimationFrame(animate);
+            }
+
+            var next = carousel.querySelector('.arrow--next');
+            var prev = carousel.querySelector('.arrow--prev');
+            if (next) {
+                next.addEventListener('click', function () {
+                    nudge(1);
+                });
+            }
+            if (prev) {
+                prev.addEventListener('click', function () {
+                    nudge(-1);
+                });
+            }
         }
-    );
+
+
+
+        // Waits when the DOM is ready so the track exists.
+        $(initCarousel);
+    });
 </script>

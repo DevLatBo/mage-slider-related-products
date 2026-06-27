@@ -189,6 +189,7 @@ $_item = null;
                     </div>
                 <?php endif; ?>
                 <div class="products wrapper grid products-grid products-<?= $block->escapeHtmlAttr($type) ?>">
+                    <button class="arrow arrow--prev" id="prev" aria-label="Anterior">&#10094;</button>
                     <ol class="products list items product-items">
                         <?php foreach ($items as $_item):?>
                             <?php $available = ''; ?>
@@ -336,6 +337,7 @@ $_item = null;
                             </li>
                         <?php endforeach ?>
                     </ol>
+                    <button class="arrow arrow--next" id="next" aria-label="Siguiente">&#10095;</button>
                 </div>
             </div>
         </div>
