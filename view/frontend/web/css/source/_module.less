@@ -12,3 +12,78 @@
 div.block.related .block-content .products {
     margin: 50px 0;
 }
+
+//
+//  Carousel auto-scroll (related products)
+//  ---------------------------------------------
+
+.block.related .products-grid.products-related {
+    position: relative;
+    overflow: hidden;
+
+    //  The track that moves (the <li> in a row.
+    .product-items {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        will-change: transform;
+
+        &:before,
+        &:after {
+            content: none;
+            display: none;
+        }
+    }
+
+    //  Each product: fixed width to allow for horizontal scrolling.
+    .product-item {
+        flex: 0 0 auto;
+        width: 220px;
+        margin: 0;
+        padding: 0;
+
+        &:before {
+            content: none;
+        }
+    }
+
+    //  Arrows.
+    .arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 5;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: none;
+        background: #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+        cursor: pointer;
+        font-size: 20px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background .15s, transform .15s;
+
+        &:hover {
+            background: #f0f0f0;
+        }
+
+        &:active {
+            transform: translateY(-50%) scale(.92);
+        }
+
+        &.arrow--prev {
+            left: 8px;
+        }
+
+        &.arrow--next {
+            right: 8px;
+        }
+    }
+}
