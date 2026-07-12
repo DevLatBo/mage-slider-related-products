@@ -57,6 +57,44 @@
                     <comment>Number of products visible in the carousel.</comment>
                     <validate>required-entry validate-digits validate-greater-than-zero</validate>
                 </field>
+                <field id="speed"
+                    translate="label comment"
+                    type="text"
+                    sortOrder="20"
+                    showInDefault="1"
+                    showInWebsite="1"
+                    showInStore="1"
+                    canRestore="1">
+                    <label>Speed</label>
+                    <comment>Transition speed in milliseconds (e.g. 500). Higher values make
+                        the slide animation slower.</comment>
+                    <validate>required-entry validate-number validate-greater-than-zero</validate>
+                </field>
+                <field id="pause_on_hover"
+                       translate="label comment"
+                       type="select"
+                       sortOrder="30"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1"
+                       canRestore="1">
+                    <label>Pause on Hover</label>
+                    <comment>Pause the carousel autoplay when the customer hovers over it.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="step_count"
+                    translate="label comment"
+                    type="text"
+                    sortOrder="40"
+                    showInDefault="1"
+                    showInWebsite="1"
+                    showInStore="1"
+                    canRestore="1">
+                    <label>Step Count</label>
+                    <comment>Number of products the carousel scrolls per step (e.g. 1). Should
+                        not exceed "Items to Show".</comment>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
             </group>
             <group id="placeholder"
                    translate="label"

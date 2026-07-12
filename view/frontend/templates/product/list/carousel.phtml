@@ -1,3 +1,11 @@
+<?php
+/** @var $block Devlat\RelatedProducts\Block\Carousel */
+
+$speed        = (float) ($block->getConfigValue('speed') ?: 1);
+$pauseOnHover = (int) (bool) $block->getConfigValue('pause_on_hover');
+$stepCount    = (int) ($block->getConfigValue('step_count') ?: 1);
+?>
+
 <script>
     require([
         'jquery'
@@ -6,9 +14,9 @@
 
         // ---- CAROUSEL CONFIG ----
         var CONFIG = {
-            speed: 0.8,
-            pauseOnHover: false,
-            stepCount: 1,
+            speed: <?= $speed ?>,
+            pauseOnHover: <?= $pauseOnHover ?>,
+            stepCount: <?= $stepCount ?>,
             nudgeDuration: 350
         };
 

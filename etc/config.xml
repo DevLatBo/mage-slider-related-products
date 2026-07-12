@@ -8,6 +8,9 @@
             </general>
             <carousel>
                 <items_to_show>5</items_to_show>
+                <speed>0.8</speed>
+                <pause_on_hover>0</pause_on_hover>
+                <step_count>1</step_count>
             </carousel>
         </related_products>
     </default>

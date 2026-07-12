@@ -12,7 +12,7 @@
             </arguments>
         </referenceBlock>
         <referenceContainer name="content.aside">
-            <block class="Magento\Framework\View\Element\Template"
+            <block class="Devlat\RelatedProducts\Block\Carousel"
                    template="Devlat_RelatedProducts::product/list/carousel.phtml"
                     after="catalog.product.related"
                     ifconfig="related_products/general/is_active" />
