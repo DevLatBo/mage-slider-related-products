@@ -219,4 +219,13 @@ class Config
         $mediaUrl = $this->storeManager->getStore()->getBaseUrl(UrlInterface::URL_TYPE_MEDIA);
         return $mediaUrl . self::PLACEHOLDER_DIR . '/' . $filename;
     }
+
+    /**
+     * Gets the number of items to show in carousel.
+     * @return int
+     */
+    public function getItemsToShow():int
+    {
+        return (int)$this->scopeConfig->getValue('related_products/carouse/items_to_show', ScopeInterface::SCOPE_STORE);
+    }
 }

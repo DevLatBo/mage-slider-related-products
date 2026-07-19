@@ -189,7 +189,9 @@ $_item = null;
                     </div>
                 <?php endif; ?>
                 <div class="products wrapper grid products-grid products-<?= $block->escapeHtmlAttr($type) ?>">
+                    <?php if ($viewModelRelated->isEnabled()):?>
                     <button class="arrow arrow--prev" id="prev" aria-label="Anterior">&#10094;</button>
+                    <?php endif; ?>
                     <ol class="products list items product-items">
                         <?php foreach ($items as $_item):?>
                             <?php $available = ''; ?>
@@ -337,7 +339,9 @@ $_item = null;
                             </li>
                         <?php endforeach ?>
                     </ol>
+                    <?php if ($viewModelRelated->isEnabled()):?>
                     <button class="arrow arrow--next" id="next" aria-label="Siguiente">&#10095;</button>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>

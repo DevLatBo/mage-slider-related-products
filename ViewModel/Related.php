@@ -35,6 +35,15 @@ class Related implements ArgumentInterface
     }
 
     /**
+     * Whether the custom related products feature is enabled in config.
+     * @return bool
+     */
+    public function isEnabled(): bool
+    {
+        return $this->config->isEnabled();
+    }
+
+    /**
      * Sets Css style in case config is enabled.
      * @return string|null
      */
@@ -75,6 +84,15 @@ class Related implements ArgumentInterface
 
             return null;
         }
+    }
+
+    /**
+     * Number of items to show in carousel.
+     * @return int
+     */
+    public function getNumberOfItems():int
+    {
+        return $this->config->getItemsToShow();
     }
 
 }
