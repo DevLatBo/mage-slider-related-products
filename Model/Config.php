@@ -226,6 +226,6 @@ class Config
      */
     public function getItemsToShow():int
     {
-        return (int)$this->scopeConfig->getValue('related_products/carouse/items_to_show', ScopeInterface::SCOPE_STORE);
+        return (int)$this->scopeConfig->getValue('related_products/carousel/items_to_show', ScopeInterface::SCOPE_STORE);
     }
 }

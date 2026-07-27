@@ -16,16 +16,27 @@ div.block.related .block-content .products {
 //
 //  Carousel auto-scroll (related products)
 //  ---------------------------------------------
-
 .block.related .products-grid.products-related {
     position: relative;
     overflow: hidden;
+
+    // --------------------------------------------------------------------------------
+    //  Gap between cards and number of visible items.
+    //  --items-config is injected inline from the "Items to Show" admin config;
+    //  --items-to-show is the effective value so media queries below can override it
+    //  (inline styles would otherwise always win the cascade).
+    //  Values are escaped with ~"..." because Magento compiles with less.php
+    //  (less.js 2.5.3 compat): it predates CSS custom properties and would try to
+    //  evaluate var()/calc() at compile time ("Operation on an invalid type").
+    // --------------------------------------------------------------------------------
+    --gap: 16px;
+    --items-to-show: ~"var(--items-config, 5)";
 
     //  The track that moves (the <li> in a row.
     .product-items {
         display: flex;
         flex-wrap: nowrap;
-        gap: 16px;
+        gap: ~"var(--gap)";
         margin: 0;
         padding: 15px 10px;
         list-style: none;
@@ -38,10 +49,11 @@ div.block.related .block-content .products {
         }
     }
 
-    //  Each product: fixed width to allow for horizontal scrolling.
+    //  Each product: width derived from "Items to Show" so exactly N cards fit
+    //  the visible area (minus the gaps between them).
     .product-item {
         flex: 0 0 auto;
-        width: 220px;
+        width: ~"calc((100% - (var(--items-to-show) - 1) * var(--gap)) / var(--items-to-show))";
         margin: 0;
         padding: 0;
 
@@ -85,5 +97,19 @@ div.block.related .block-content .products {
         &.arrow--next {
             right: 8px;
         }
+    }
+}
+
+//  Cap the visible items on smaller screens regardless of the admin value,
+//  so cards never get too narrow on tablet/mobile.
+@media (max-width: 767px) {
+    .block.related .products-grid.products-related {
+        --items-to-show: 2;
+    }
+}
+
+@media (max-width: 479px) {
+    .block.related .products-grid.products-related {
+        --items-to-show: 1;
     }
 }

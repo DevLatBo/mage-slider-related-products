@@ -188,7 +188,10 @@ $_item = null;
                                 data-role="select-all"><span><?= $block->escapeHtml(__('select all')) ?></span></button>
                     </div>
                 <?php endif; ?>
-                <div class="products wrapper grid products-grid products-<?= $block->escapeHtmlAttr($type) ?>">
+                <div class="products wrapper grid products-grid products-<?= $block->escapeHtmlAttr($type) ?>"
+                    <?php if ($type == 'related' && $viewModelRelated->isEnabled()):?>
+                     style="--items-config: <?= (int) ($viewModelRelated->getNumberOfItems() ?: 5) ?>;"
+                    <?php endif; ?>>
                     <?php if ($viewModelRelated->isEnabled()):?>
                     <button class="arrow arrow--prev" id="prev" aria-label="Anterior">&#10094;</button>
                     <?php endif; ?>

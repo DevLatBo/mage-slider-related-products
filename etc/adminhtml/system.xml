@@ -47,7 +47,7 @@
                 </depends>
                 <field id="items_to_show"
                        translate="label comment"
-                       type="text"
+                       type="select"
                        sortOrder="10"
                        showInDefault="1"
                        showInWebsite="1"
@@ -55,7 +55,7 @@
                        canRestore="1">
                     <label>Items to Show</label>
                     <comment>Number of products visible in the carousel.</comment>
-                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <source_model>Devlat\RelatedProducts\Model\Config\Source\ItemsToShow</source_model>
                 </field>
                 <field id="speed"
                     translate="label comment"
