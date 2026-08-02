@@ -1,76 +1,101 @@
 # Módulo Magento2 RELATED PRODUCTS - SLIDER
 
-Este es un proyecto trabajado por el **Ing. Oscar Rolando Gamboa Acho** con el fin de aportar a otros developers en el desarrollo de sus proyectos y facilitar el desarrollo de nuevos módulos y/o sistemas completos.
+This project was developed by **Oscar Rolando Gamboa Acho** with the goal of supporting 
+other developers in building their projects and making it easier to develop new modules and/or complete systems.
 
-Si existen dudas, observaciones, errores encontrados, reportar en Issues para mejorar el modulo que se encuentra trabajado en este repositorio. :nerd_face:
-
----
-
-## CONTENIDO
-* [Sobre Magento](#sobre-magento)
-* [Sobre KnockoutJS](#sobre-knockoutjs)
-* [Proyecto](#proyecto)
-  * [Versiones](#versiones)
-  * [Instalar](#instalar)
-  * [Funcionamiento](#funcionamiento)
-* [Dudas o Preguntas](#dudas-o-preguntas)
----
-
-## Sobre Magento
-Es una plataforma de comercio electrónico open source o código liberado mediante el que se pueden gestionar todo tipo de e-Commerce, tambien existe el enterprise, pero este ultimo tiene un costo y mas caracteristicas.
-
-Magento permite construir una tienda online a medida. Es una herramienta que cuenta con determinadas funcionalidades y de código abierto.
-
-En un principio, surgió en 2007, y se lanzó al mercado como solución de comercio electrónico. Ahora cuenta con más funcionalidades, y varias versiones en función de las necesidades o el volumen de cada comercio online.
-Puede descargarla en la página oficial de [Adobe Commerce](https://business.adobe.com/la/products/magento/open-source.html).
+If you have any questions, feedback, or find any bugs, please report them in Issues so we can improve the module hosted in this repository. :nerd_face:
 
 ---
 
-## Sobre KnockoutJS
-Implementación de Javascript que sigue el patrón MVVM (Modelo Vista - Vista Modelo), se caracteriza por asociarse fácilmente, los elementos DOM con los datos del modelo con una sintaxis legible y concisa y  
-cambiar el estado del modelo de datos lo cual hace que se actualice la interfaz de usuario de forma automática.
+## CONTENT
+* [About Magento](#about-magento)
+* [About KnockoutJS](#about-knockoutjs)
+* [Project](#project)
+  * [Versions](#versions)
+  * [Setup](#setup)
+  * [Behavior](#behavior)
+* [Questions](#questions)
+---
+
+## About Magento
+Magento is an open source e-commerce platform that can be used to manage all kinds of online stores. 
+There is also an Enterprise edition, but that one comes at a cost and includes more features.
+
+Magento lets you build a fully customized online store. 
+It's an open source tool that ships with a specific set of functionalities.
+
+It was originally created in 2007 and released to the market as an e-commerce solution.
+Today it offers more features and several editions tailored to the needs or sales volume of each online store.
+
+You can download it from the official website: [Adobe Commerce](https://business.adobe.com/la/products/magento/open-source.html).
 
 ---
 
-## Proyecto
-Este proyecto consiste en un módulo para el framework Magento2 para customizar en la sección del PDP (Product Detail Page) los Productos Relacionados (Related Products) 
-implementando un carousel y el agregado de una imagen placeholder para productos que no tienen imagen. 
-En este modulo se busca tener una muestra de productos relacionados de un producto en la PDP de una manera diferente e interactiva para el usuario siempre 
-y cuando la configuracion desde el admin lo permita.
+## About KnockoutJS
+A JavaScript implementation that follows the MVVM (Model-View-ViewModel) pattern. 
+It makes it easy to bind DOM elements to model data using a readable, concise syntax, 
+so that changing the state of the data model automatically updates the user interface.
+
 ---
 
-### Versiones
+## Project
+This project is a module for the Magento 2 framework that customizes the Related Products section on the PDP (Product Detail Page), replacing the static grid with an infinite auto-scrolling carousel and adding a placeholder image for products that don't have their own image uploaded.
+
+The entire customization is configurable from the admin panel (Stores > Configuration > DEVLAT > Related Products) and is applied only when the section is enabled. If it's disabled, the PDP falls back to Magento's native behavior without affecting features such as add to cart or add to wishlist.
+
+---
+
+### Versions
 * Magento 2.4.4 (Open Source).
 * Composer: 1.9.3.
 * PHP 8.1.
 * Librería de KnockoutJS 3.4.2
-* Slick Carousel 1.9.0
 ---
 
-### Instalar
-La instalación del proyecto es muy sencillo, lo unico que puedes hacer es clonar este proyecto dentro del app/code en el framework, crea el directorio Devlat (en el mismo app/code) y luego clonas el directorio.
-Luego para instalar el proyecto dentro del framework realiza los siguientes pasos:
-* ```bin/magento module:status``` (verifica que tu módulo se encuentra dentro de los que no estan instalados que por default esta inactivo o deshabilitado).
-* Ejcuta el siguiente comando para habilitar el módulo: ```bin/magento module:enable Devlat_RelatedProducts```.
-* Ejecuta ```bin/magento setup:upgrade``` para proceder con la instalacion del módulo.
+### Setup
+Installing the project is very simple: you just need to clone this project inside `app/code` in the framework. Create the `Devlat` directory (inside the same `app/code`), and then clone the repository into it.
 
----
+Then, to install the project within the framework, follow these steps:
 
-### Funcionamiento
-El funcionamiento de este modulo no presenta ninguna alteracion en ningun aspecto como ser el 
-de agregar un producto al wishlist o agregar al carrito. La customizacion se basa en hacer que la seccion de 
-productos relacionados sea mas interactivo implementando un carousel con la libreria Slick Carousel 
-y agregando una imagen placeholder para productos que no tienen una propia imagen subida, pero tanto el carousel 
-como el placeholder image funcionaran si es que esta habilitado en su configuracion, en el cual se lo puede 
-encontrar en Admin > Store > Settings > Configuration > DEVLAT > Related Products.
-
-Para tomar en cuenta la libreria Slick Carousel minificado puede descargarlo desde este link: [Slick Carousel](https://cdnjs.com/libraries/slick-carousel/1.9.0) y 
-la guia de uso: [Slick Page](https://kenwheeler.github.io/slick/).
+* ```bin/magento module:status``` (verify that your module appears among the ones that are not installed — by default it is inactive or disabled).
+* Run the following command to enable the module: ```bin/magento module:enable Devlat_RelatedProducts```.
+* Run ```bin/magento setup:upgrade``` to proceed with the module installation.
 
 ---
 
-## Dudas o Preguntas
-Si tienes alguna duda o pregunta para poder ayudarte con el modulo, favor contactame por mis redes sociales, que te puedo responder a la brevedad posible :sunglasses::
+### Behavior
+
+This module's behavior doesn't alter any existing functionality, such as adding a product to 
+the wishlist or adding it to the cart. The customization focuses on making the related products 
+section more interactive by replacing the static grid with an infinite auto-scrolling 
+carousel and adding a placeholder image for products that don't have their own image uploaded.
+
+Both the carousel and the placeholder image will only work if enabled in their configuration, 
+which can be found at Admin > Stores > Settings > Configuration > DEVLAT > Related Products. 
+If the section is disabled, the PDP falls back to Magento's native behavior.
+
+From that same configuration you can control the carousel's behavior:
+
+* **Items to Show**: number of products visible at a time (each card's width is calculated based on this value, with its own limit on tablet and mobile so the cards don't end up too narrow).
+* **Speed**: speed of the automatic scrolling.
+* **Pause on Hover**: pauses the auto-scroll while the user hovers over the carousel.
+* **Step Count**: number of products the carousel advances with each click on the arrows.
+
+In the Placeholder section you can choose between using 
+the module's default image (the Devlat logo, which is installed automatically in `pub/media/related_products/placeholder`), 
+uploading your own image (jpg, jpeg, gif, png), or removing it so that Magento uses 
+its native placeholder.
+
+The carousel is implemented with custom JavaScript on top of `requestAnimationFrame`, 
+cloning the list items to simulate the infinite loop, 
+so it doesn't require any third-party external libraries.
+
+---
+
+## Questions
+If you have any questions or need help with the module, 
+feel free to reach out to me on my social media and 
+I'll get back to you as soon as possible :sunglasses::
 
   <a href="https://www.linkedin.com/in/oscarrolandogamboa/">
       <img align="left" alt="Oscar Rolando Gamboa Acho | Linkedin" width="30px" src="https://raw.githubusercontent.com/CLorant/readme-social-icons/main/large/filled/linkedin.svg" />
