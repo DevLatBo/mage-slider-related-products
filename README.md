@@ -1,4 +1,4 @@
-# Módulo Magento2 RELATED PRODUCTS - SLIDER
+# Magento2 RELATED PRODUCTS - SLIDER Module
 
 This project was developed by **Oscar Rolando Gamboa Acho** with the goal of supporting 
 other developers in building their projects and making it easier to develop new modules and/or complete systems.
