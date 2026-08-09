@@ -188,8 +188,15 @@ $_item = null;
                                 data-role="select-all"><span><?= $block->escapeHtml(__('select all')) ?></span></button>
                     </div>
                 <?php endif; ?>
-                <div class="products wrapper grid products-grid products-<?= $block->escapeHtmlAttr($type) ?>"
-                    <?php if ($type == 'related' && $viewModelRelated->isEnabled()):?>
+                <?php
+                // Only related products get the module styles, and only while it is enabled.
+                $carouselClass = ($type == 'related' && $viewModelRelated->isEnabled())
+                    ? $viewModelRelated->getCarouselClass()
+                    : null;
+                ?>
+                <div class="products wrapper grid products-grid products-<?= $block->escapeHtmlAttr($type) ?><?=
+                    $carouselClass ? ' ' . $block->escapeHtmlAttr($carouselClass) : '' ?>"
+                    <?php if ($carouselClass):?>
                      style="--items-config: <?= (int) ($viewModelRelated->getNumberOfItems() ?: 5) ?>;"
                     <?php endif; ?>>
                     <?php if ($viewModelRelated->isEnabled()):?>

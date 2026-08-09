@@ -1,22 +1,30 @@
+//
+//  Every rule of this module is scoped under .devlat-related-carousel, which the
+//  template only prints when "related_products/general/is_active" is enabled.
+//  This way the compiled CSS ships with the theme but stays inert when the
+//  module is disabled, and the native Magento related-products styles apply.
+//  ---------------------------------------------
+
 @media (min-width: 640px) {
-    .products-grid .product-item-info-related:hover, .products-grid .product-item-info-related.active {
+    .products-grid.devlat-related-carousel .product-item-info-related:hover,
+    .products-grid.devlat-related-carousel .product-item-info-related.active {
         box-shadow: none;
         border: none;
         transform: scale(1.2);
     }
-    .products-grid .product-item-info-related {
+    .products-grid.devlat-related-carousel .product-item-info-related {
         transition: .3s;
     }
 }
 
-div.block.related .block-content .products {
+div.block.related .block-content .products.devlat-related-carousel {
     margin: 50px 0;
 }
 
 //
 //  Carousel auto-scroll (related products)
 //  ---------------------------------------------
-.block.related .products-grid.products-related {
+.block.related .products-grid.products-related.devlat-related-carousel {
     position: relative;
     overflow: hidden;
 
@@ -103,13 +111,13 @@ div.block.related .block-content .products {
 //  Cap the visible items on smaller screens regardless of the admin value,
 //  so cards never get too narrow on tablet/mobile.
 @media (max-width: 767px) {
-    .block.related .products-grid.products-related {
+    .block.related .products-grid.products-related.devlat-related-carousel {
         --items-to-show: 2;
     }
 }
 
 @media (max-width: 479px) {
-    .block.related .products-grid.products-related {
+    .block.related .products-grid.products-related.devlat-related-carousel {
         --items-to-show: 1;
     }
 }

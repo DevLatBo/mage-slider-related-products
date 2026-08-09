@@ -12,6 +12,9 @@ class Related implements ArgumentInterface
     /** @var string Value of the image attribute when no image is selected */
     private const NO_SELECTION = 'no_selection';
 
+    /** @var string Class that scopes every style shipped by this module */
+    private const CAROUSEL_CLASS = 'devlat-related-carousel';
+
     /**
      * @var Config
      */
@@ -50,6 +53,16 @@ class Related implements ArgumentInterface
     public function getClassRelated(): ?string
     {
         return $this->config->isEnabled() ? 'product-item-info-related' : null;
+    }
+
+    /**
+     * Scope class for the carousel styles, only when the module is enabled.
+     * All the module styles hang from it, so nothing is applied when disabled.
+     * @return string|null
+     */
+    public function getCarouselClass(): ?string
+    {
+        return $this->config->isEnabled() ? self::CAROUSEL_CLASS : null;
     }
 
     /**
